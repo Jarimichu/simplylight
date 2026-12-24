@@ -25,6 +25,12 @@ import java.util.List;
 public class SLClientTests implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext context) {
+        // The library gives a world 1200 game ticks to load. Ask for less, or a slow machine can run out of them.
+        context.runOnClient(client -> {
+            client.options.renderDistance().set(2);
+            client.options.simulationDistance().set(5);
+            client.options.menuBackgroundBlurriness().set(0);
+        });
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
             TestServerContext server = world.getServer();
             world.getClientWorld().waitForChunksRender();
