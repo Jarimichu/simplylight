@@ -9,8 +9,8 @@ public class Generator implements DataGeneratorEntrypoint {
         var pack = fabricDataGenerator.createPack();
 
         pack.addProvider(SLLang::new);
-        var blockTags = pack.addProvider(SLBlockTags::new);
-        pack.addProvider((output, lookup) -> new SLItemTags(output, lookup, blockTags.contentsGetter()));
+        pack.addProvider(SLBlockTags::new);
+        pack.addProvider(SLItemTags::new);
         pack.addProvider(SLBlockLoot::getProvider);
         pack.addProvider(SLRecipes::new);
         pack.addProvider(SLBlockStates::new);

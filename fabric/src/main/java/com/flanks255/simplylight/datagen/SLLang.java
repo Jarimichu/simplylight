@@ -16,6 +16,6 @@ public class SLLang extends FabricLanguageProvider {
     @Override
     public void generateTranslations(HolderLookup.Provider provider, TranslationBuilder builder) {
         CommonLang.buildLang(builder::add);
-        SimplyLightFabric.BLOCKS.forEach(block -> ((LampBase) block.getB()).addLang(builder::add)); //TODO abstract this
+        SimplyLightFabric.BLOCKS.forEach(block -> ((LampBase) block).addLang(builder::add)); //TODO abstract this
     }
 }

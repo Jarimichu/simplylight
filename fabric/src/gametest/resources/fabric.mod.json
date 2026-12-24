@@ -1,0 +1,18 @@
+{
+    "schemaVersion": 1,
+    "id": "simplylight-test",
+    "version": "1.0.0",
+    "name": "Simply Light tests",
+    "environment": "*",
+    "entrypoints": {
+        "fabric-gametest": [
+            "com.flanks255.simplylight.test.SLGameTests"
+        ],
+        "fabric-client-gametest": [
+            "com.flanks255.simplylight.test.SLClientTests"
+        ]
+    },
+    "depends": {
+        "simplylight": "*"
+    }
+}

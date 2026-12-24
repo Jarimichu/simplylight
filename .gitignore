@@ -11,3 +11,4 @@ runs/
 /fabric/logs/
 /fabric/runs/
 *.afphoto
+/fabric/src/main/generated/.cache/

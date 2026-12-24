@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -35,10 +36,10 @@ public class EdgeLight extends LampBase implements SimpleWaterloggedBlock {
     public final Boolean top;
     public final DyeColor color;
 
-    public EdgeLight(Boolean top, DyeColor color) {
-        super(Block.Properties.of()
+    public EdgeLight(Properties props, Boolean top, DyeColor color) {
+        super(props
             .strength(1.0f)
-            .noCollission()
+            .noCollision()
             .lightLevel($ -> 14)
         );
         this.color = color;
@@ -92,7 +93,7 @@ public class EdgeLight extends LampBase implements SimpleWaterloggedBlock {
     @NotNull
     @Override
     protected InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull BlockHitResult hitResult) {
-        if (!level.isClientSide && player.isCrouching() && player instanceof ServerPlayer serverPlayer) {
+        if (!level.isClientSide() && player.isCrouching() && player instanceof ServerPlayer serverPlayer) {
             byte stateByte = 0;
             stateByte += (byte) (state.getValue(NORTH)?1:0);
             stateByte += (byte) (state.getValue(EAST)?2:0);
@@ -105,8 +106,14 @@ public class EdgeLight extends LampBase implements SimpleWaterloggedBlock {
         return super.useWithoutItem(state, level, pos, player, hitResult);
     }
 
+    /** Applies an edit sent by a player's client, if they could really have made it from where they are. */
+    public static void handleEditorUpdate(ServerPlayer player, BlockPos pos, byte state) {
+        if (player.canInteractWithBlock(pos, 1.0) && player.mayInteract(player.level(), pos))
+            updateShape(player.level(), pos, state);
+    }
+
     public static void updateShape(Level level, BlockPos pos, byte state) {
-        if (level.isClientSide)
+        if (level.isClientSide())
             return;
         if (level.getBlockState(pos).getBlock() instanceof EdgeLight) {
             BlockState blockState = level.getBlockState(pos);
@@ -137,7 +144,7 @@ public class EdgeLight extends LampBase implements SimpleWaterloggedBlock {
     }
 
     @Override
-    public boolean canPlaceLiquid(Player pPlayer, @NotNull BlockGetter pLevel, @NotNull BlockPos pPos, @NotNull BlockState pState, @NotNull Fluid pFluid) {
+    public boolean canPlaceLiquid(@Nullable LivingEntity pPlayer, @NotNull BlockGetter pLevel, @NotNull BlockPos pPos, @NotNull BlockState pState, @NotNull Fluid pFluid) {
         return true;
     }
 

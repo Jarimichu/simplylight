@@ -6,9 +6,9 @@ import net.minecraft.world.level.block.Block;
 import java.util.function.BiConsumer;
 
 public class LightBulb extends RotatableLamp {
-    public LightBulb(DyeColor color) {
-        super(Block.Properties.of()
-            .noCollission()
+    public LightBulb(Properties props, DyeColor color) {
+        super(props
+            .noCollision()
             .strength(1.0f)
             .lightLevel($ -> 14));
         UP = Block.box(6, 0, 6, 10, 5, 10);

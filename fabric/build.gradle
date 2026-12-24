@@ -1,56 +1,59 @@
 plugins {
-    id 'multiloader-loader'
-    id 'fabric-loom'
-}
-dependencies {
-    minecraft "com.mojang:minecraft:${minecraft_version}"
-    mappings loom.layered {
-        officialMojangMappings()
-        parchment("org.parchmentmc.data:parchment-${parchment_minecraft}:${parchment_version}@zip")
-    }
-    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
 }
 
-loom {
-    def aw = project(':common').file("src/main/resources/${mod_id}.accesswidener")
-    if (aw.exists()) {
-        accessWidenerPath.set(aw)
-    }
-    mixin {
-        defaultRefmapName.set("${mod_id}.refmap.json")
-    }
-    runs {
-        client {
-            client()
-            setConfigName('Fabric Client')
-            ideConfigGenerated(true)
-            runDir('runs/client')
-        }
-        server {
-            server()
-            setConfigName('Fabric Server')
-            ideConfigGenerated(true)
-            runDir('runs/server')
-        }
-        datagen {
-            server()
-            setConfigName('Fabric Datagen')
-            ideConfigGenerated(true)
-            vmArg "-Dfabric-api.datagen"
-            vmArg "-Dfabric-api.datagen.modid=simplylight"
-            vmArg "-Dfabric-api.datagen.output-dir=${file("src/main/generated")}"
-            runDir('build/datagen')
-        }
-    }
+base {
+    archivesName = "${mod_id}-fabric-${minecraft_version}"
 }
 
+// The common folder keeps the upstream layout, so upstream changes can still be merged.
 sourceSets {
     main {
-        resources {
-            srcDirs += [
-                    "src/main/generated"
-            ]
-        }
+        java.srcDir rootProject.file('common/src/main/java')
+        resources.srcDir rootProject.file('common/src/main/resources')
     }
+}
+
+fabricApi {
+    configureDataGeneration {
+        client = true
+        outputDirectory = file('src/main/generated')
+    }
+    configureTests {
+        createSourceSet = true
+        modId = 'simplylight-test'
+        eula = true // the test server only starts once https://aka.ms/MinecraftEULA is accepted
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+
+processResources {
+    def props = [
+            version          : version,
+            minecraft_version: minecraft_version,
+            loader_version   : loader_version,
+            java_version     : java_version
+    ]
+    inputs.properties(props)
+    filesMatching('fabric.mod.json') {
+        expand props
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = java_version as int
+}
+
+java {
+    withSourcesJar()
+}
+
+jar {
+    from(rootProject.file('LICENSE'))
 }

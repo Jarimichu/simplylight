@@ -3,7 +3,6 @@ package com.flanks255.simplylight;
 import com.flanks255.simplylight.blocks.*;
 import com.google.common.collect.ImmutableSet;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.Item;
 
 import java.util.Set;
 
@@ -11,9 +10,7 @@ public class SLBlocks {
     public static void load() {
     }
 
-    private static final Item.Properties ITEMPROPERTIES = new Item.Properties();
-
-    public static final SLBlockReg<RodLamp, BaseBlockItem> RODLAMP = new SLBlockReg<>("rodlamp", () -> new RodLamp(DyeColor.WHITE), b -> new BaseBlockItem(b, ITEMPROPERTIES));
+    public static final SLBlockReg<RodLamp, BaseBlockItem> RODLAMP = new SLBlockReg<>("rodlamp", p -> new RodLamp(p, DyeColor.WHITE), (b, p) -> new BaseBlockItem(b, p));
     public static final SLBlockReg<RodLamp, BaseBlockItem> RODLAMP_ORANGE = addRod(DyeColor.ORANGE);
     public static final SLBlockReg<RodLamp, BaseBlockItem> RODLAMP_MAGENTA = addRod(DyeColor.MAGENTA);
     public static final SLBlockReg<RodLamp, BaseBlockItem> RODLAMP_LIGHT_BLUE = addRod(DyeColor.LIGHT_BLUE);
@@ -30,8 +27,8 @@ public class SLBlocks {
     public static final SLBlockReg<RodLamp, BaseBlockItem> RODLAMP_RED = addRod(DyeColor.RED);
     public static final SLBlockReg<RodLamp, BaseBlockItem> RODLAMP_BLACK = addRod(DyeColor.BLACK);
 
-    public static final SLBlockReg<EdgeLight, BaseBlockItem> EDGELAMP = new SLBlockReg<>("edge_light", () -> new EdgeLight(false, DyeColor.WHITE), b -> new BaseBlockItem(b, ITEMPROPERTIES));
-    public static final SLBlockReg<EdgeLight, BaseBlockItem> EDGELAMP_TOP = new SLBlockReg<>("edge_light_top", () -> new EdgeLight(true, DyeColor.WHITE), b -> new BaseBlockItem(b, ITEMPROPERTIES));
+    public static final SLBlockReg<EdgeLight, BaseBlockItem> EDGELAMP = new SLBlockReg<>("edge_light", p -> new EdgeLight(p, false, DyeColor.WHITE), (b, p) -> new BaseBlockItem(b, p));
+    public static final SLBlockReg<EdgeLight, BaseBlockItem> EDGELAMP_TOP = new SLBlockReg<>("edge_light_top", p -> new EdgeLight(p, true, DyeColor.WHITE), (b, p) -> new BaseBlockItem(b, p));
     public static final SLBlockReg<EdgeLight, BaseBlockItem> EDGELAMP_ORANGE = addEdge(DyeColor.ORANGE, false);
     public static final SLBlockReg<EdgeLight, BaseBlockItem> EDGELAMP_ORANGE_TOP = addEdge(DyeColor.ORANGE, true);
     public static final SLBlockReg<EdgeLight, BaseBlockItem> EDGELAMP_MAGENTA = addEdge(DyeColor.MAGENTA, false);
@@ -63,7 +60,7 @@ public class SLBlocks {
     public static final SLBlockReg<EdgeLight, BaseBlockItem> EDGELAMP_BLACK = addEdge(DyeColor.BLACK, false);
     public static final SLBlockReg<EdgeLight, BaseBlockItem> EDGELAMP_BLACK_TOP = addEdge(DyeColor.BLACK, true);
 
-    public static final SLBlockReg<LightBulb, BaseBlockItem> LIGHTBULB = new SLBlockReg<>("lightbulb", () -> new LightBulb(DyeColor.WHITE), b -> new BaseBlockItem(b, ITEMPROPERTIES));
+    public static final SLBlockReg<LightBulb, BaseBlockItem> LIGHTBULB = new SLBlockReg<>("lightbulb", p -> new LightBulb(p, DyeColor.WHITE), (b, p) -> new BaseBlockItem(b, p));
     public static final SLBlockReg<LightBulb, BaseBlockItem> LIGHTBULB_ORANGE = addBulb(DyeColor.ORANGE);
     public static final SLBlockReg<LightBulb, BaseBlockItem> LIGHTBULB_MAGENTA = addBulb(DyeColor.MAGENTA);
     public static final SLBlockReg<LightBulb, BaseBlockItem> LIGHTBULB_LIGHT_BLUE = addBulb(DyeColor.LIGHT_BLUE);
@@ -82,7 +79,7 @@ public class SLBlocks {
 
 
     // TODO 1.22, change registry name to fixture
-    public static final SLBlockReg<Fixture, BaseBlockItem> FIXTURE = new SLBlockReg<>("wall_lamp", () -> new Fixture(DyeColor.WHITE), b -> new BaseBlockItem(b, ITEMPROPERTIES));
+    public static final SLBlockReg<Fixture, BaseBlockItem> FIXTURE = new SLBlockReg<>("wall_lamp", p -> new Fixture(p, DyeColor.WHITE), (b, p) -> new BaseBlockItem(b, p));
     public static final SLBlockReg<Fixture, BaseBlockItem> FIXTURE_ORANGE = addFixture(DyeColor.ORANGE);
     public static final SLBlockReg<Fixture, BaseBlockItem> FIXTURE_MAGENTA = addFixture(DyeColor.MAGENTA);
     public static final SLBlockReg<Fixture, BaseBlockItem> FIXTURE_LIGHT_BLUE = addFixture(DyeColor.LIGHT_BLUE);
@@ -99,7 +96,7 @@ public class SLBlocks {
     public static final SLBlockReg<Fixture, BaseBlockItem> FIXTURE_RED = addFixture(DyeColor.RED);
     public static final SLBlockReg<Fixture, BaseBlockItem> FIXTURE_BLACK = addFixture(DyeColor.BLACK);
 
-    public static final SLBlockReg<ThinLamp, BaseBlockItem> ILLUMINANT_PANEL = new SLBlockReg<>("illuminant_panel",() -> new ThinLamp(4, DyeColor.WHITE), b -> new BaseBlockItem(b, ITEMPROPERTIES));
+    public static final SLBlockReg<ThinLamp, BaseBlockItem> ILLUMINANT_PANEL = new SLBlockReg<>("illuminant_panel",p -> new ThinLamp(p, 4, DyeColor.WHITE), (b, p) -> new BaseBlockItem(b, p));
     public static final SLBlockReg<ThinLamp, BaseBlockItem> ILLUMINANT_PANEL_ORANGE = addThin(true, DyeColor.ORANGE);
     public static final SLBlockReg<ThinLamp, BaseBlockItem> ILLUMINANT_PANEL_MAGENTA = addThin(true, DyeColor.MAGENTA);
     public static final SLBlockReg<ThinLamp, BaseBlockItem> ILLUMINANT_PANEL_LIGHT_BLUE = addThin(true, DyeColor.LIGHT_BLUE);
@@ -116,7 +113,7 @@ public class SLBlocks {
     public static final SLBlockReg<ThinLamp, BaseBlockItem> ILLUMINANT_PANEL_RED = addThin(true, DyeColor.RED);
     public static final SLBlockReg<ThinLamp, BaseBlockItem> ILLUMINANT_PANEL_BLACK = addThin(true, DyeColor.BLACK);
 
-    public static final SLBlockReg<ThinLamp, BaseBlockItem> ILLUMINANT_SLAB = new SLBlockReg<>("illuminant_slab",() -> new ThinLamp(8, DyeColor.WHITE), b -> new BaseBlockItem(b, ITEMPROPERTIES));
+    public static final SLBlockReg<ThinLamp, BaseBlockItem> ILLUMINANT_SLAB = new SLBlockReg<>("illuminant_slab",p -> new ThinLamp(p, 8, DyeColor.WHITE), (b, p) -> new BaseBlockItem(b, p));
     public static final SLBlockReg<ThinLamp, BaseBlockItem> ILLUMINANT_SLAB_ORANGE = addThin(false, DyeColor.ORANGE);
     public static final SLBlockReg<ThinLamp, BaseBlockItem> ILLUMINANT_SLAB_MAGENTA = addThin(false, DyeColor.MAGENTA);
     public static final SLBlockReg<ThinLamp, BaseBlockItem> ILLUMINANT_SLAB_LIGHT_BLUE = addThin(false, DyeColor.LIGHT_BLUE);
@@ -134,7 +131,7 @@ public class SLBlocks {
     public static final SLBlockReg<ThinLamp, BaseBlockItem> ILLUMINANT_SLAB_BLACK = addThin(false, DyeColor.BLACK);
 
 
-    public static final SLBlockReg<LampPost, LampPostItem> LAMP_POST = new SLBlockReg<>("lamp_post", () -> new LampPost(DyeColor.WHITE), b -> new LampPostItem(b, ITEMPROPERTIES));
+    public static final SLBlockReg<LampPost, LampPostItem> LAMP_POST = new SLBlockReg<>("lamp_post", p -> new LampPost(p, DyeColor.WHITE), (b, p) -> new LampPostItem(b, p));
     public static final SLBlockReg<LampPost, LampPostItem> LAMP_POST_ORANGE = addPost(DyeColor.ORANGE);
     public static final SLBlockReg<LampPost, LampPostItem> LAMP_POST_MAGENTA = addPost(DyeColor.MAGENTA);
     public static final SLBlockReg<LampPost, LampPostItem> LAMP_POST_LIGHT_BLUE = addPost(DyeColor.LIGHT_BLUE);
@@ -151,8 +148,8 @@ public class SLBlocks {
     public static final SLBlockReg<LampPost, LampPostItem> LAMP_POST_RED = addPost(DyeColor.RED);
     public static final SLBlockReg<LampPost, LampPostItem> LAMP_POST_BLACK = addPost(DyeColor.BLACK);
 
-    public static final SLBlockReg<LampBlock, BaseBlockItem> ILLUMINANTBLOCK_ON = new SLBlockReg<>("illuminant_block_on", () -> new LampBlock(true, DyeColor.WHITE), b -> new BaseBlockItem(b, ITEMPROPERTIES));
-    public static final SLBlockReg<LampBlock, BaseBlockItem> ILLUMINANTBLOCK = new SLBlockReg<>("illuminant_block", () -> new LampBlock(false, DyeColor.WHITE), b -> new BaseBlockItem(b, ITEMPROPERTIES));
+    public static final SLBlockReg<LampBlock, BaseBlockItem> ILLUMINANTBLOCK_ON = new SLBlockReg<>("illuminant_block_on", p -> new LampBlock(p, true, DyeColor.WHITE), (b, p) -> new BaseBlockItem(b, p));
+    public static final SLBlockReg<LampBlock, BaseBlockItem> ILLUMINANTBLOCK = new SLBlockReg<>("illuminant_block", p -> new LampBlock(p, false, DyeColor.WHITE), (b, p) -> new BaseBlockItem(b, p));
 
     public static final SLBlockReg<LampBlock, BaseBlockItem> ILLUMINANT_BLOCK_ORANGE = addLamp(DyeColor.ORANGE, false);
     public static final SLBlockReg<LampBlock, BaseBlockItem> ILLUMINANT_BLOCK_ORANGE_ON = addLamp(DyeColor.ORANGE, true);
@@ -186,31 +183,31 @@ public class SLBlocks {
     public static final SLBlockReg<LampBlock, BaseBlockItem> ILLUMINANT_BLOCK_BLACK_ON = addLamp(DyeColor.BLACK, true);
 
     public static SLBlockReg<LampBlock, BaseBlockItem> addLamp(DyeColor color, boolean state) {
-        return new SLBlockReg<>("illuminant_" + color.getName() + "_block" + (state?"_on":""), () -> new LampBlock(state, color), b -> new BaseBlockItem(b, ITEMPROPERTIES, state?ILLUMINANTBLOCK_ON:ILLUMINANTBLOCK));
+        return new SLBlockReg<>("illuminant_" + color.getName() + "_block" + (state?"_on":""), p -> new LampBlock(p, state, color), (b, p) -> new BaseBlockItem(b, p, state?ILLUMINANTBLOCK_ON:ILLUMINANTBLOCK));
     }
 
     public static SLBlockReg<ThinLamp, BaseBlockItem> addThin(boolean panel, DyeColor color) {
-        return new SLBlockReg<>("illuminant_" + (panel ?"panel":"slab") + "_" + color.getName(), () -> new ThinLamp(panel?4:8, color), b -> new BaseBlockItem(b, ITEMPROPERTIES, panel?ILLUMINANT_PANEL:ILLUMINANT_SLAB));
+        return new SLBlockReg<>("illuminant_" + (panel ?"panel":"slab") + "_" + color.getName(), p -> new ThinLamp(p, panel?4:8, color), (b, p) -> new BaseBlockItem(b, p, panel?ILLUMINANT_PANEL:ILLUMINANT_SLAB));
     }
 
     public static SLBlockReg<RodLamp, BaseBlockItem> addRod(DyeColor color) {
-        return new SLBlockReg<>("rodlamp_" + color.getName(), () -> new RodLamp(color), b -> new BaseBlockItem(b, ITEMPROPERTIES, RODLAMP));
+        return new SLBlockReg<>("rodlamp_" + color.getName(), p -> new RodLamp(p, color), (b, p) -> new BaseBlockItem(b, p, RODLAMP));
     }
 
     public static SLBlockReg<LightBulb, BaseBlockItem> addBulb(DyeColor color) {
-        return new SLBlockReg<>("lightbulb_" + color.getName(), () -> new LightBulb(color), b -> new BaseBlockItem(b, ITEMPROPERTIES, LIGHTBULB));
+        return new SLBlockReg<>("lightbulb_" + color.getName(), p -> new LightBulb(p, color), (b, p) -> new BaseBlockItem(b, p, LIGHTBULB));
     }
 
     public static SLBlockReg<Fixture, BaseBlockItem> addFixture(DyeColor color) {
-        return new SLBlockReg<>("wall_lamp_" + color.getName(), () -> new Fixture(color), b -> new BaseBlockItem(b, ITEMPROPERTIES, FIXTURE));
+        return new SLBlockReg<>("wall_lamp_" + color.getName(), p -> new Fixture(p, color), (b, p) -> new BaseBlockItem(b, p, FIXTURE));
     }
 
     public static SLBlockReg<LampPost, LampPostItem> addPost(DyeColor color) {
-        return new SLBlockReg<>("lamp_post_" + color.getName(), () -> new LampPost(color), b -> new LampPostItem(b, LAMP_POST));
+        return new SLBlockReg<>("lamp_post_" + color.getName(), p -> new LampPost(p, color), (b, p) -> new LampPostItem(b, p, LAMP_POST));
     }
 
     public static SLBlockReg<EdgeLight, BaseBlockItem> addEdge(DyeColor color, boolean top) {
-        return new SLBlockReg<>("edge_light_" + (top?"top_":"") + color.getName(), () -> new EdgeLight(top, color), b -> new BaseBlockItem(b, ITEMPROPERTIES, top? EDGELAMP_TOP:EDGELAMP));
+        return new SLBlockReg<>("edge_light_" + (top?"top_":"") + color.getName(), p -> new EdgeLight(p, top, color), (b, p) -> new BaseBlockItem(b, p, top? EDGELAMP_TOP:EDGELAMP));
     }
 
     public static final Set<SLBlockReg<LampBlock, BaseBlockItem>> LAMPBLOCKS_OFF = ImmutableSet.of(

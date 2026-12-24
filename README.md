@@ -1,3 +1,8 @@
+> **Unofficial Fabric port.** This fork brings [Flanks255's Simply Light](https://github.com/Flanks255/simplylight) to Fabric for
+> newer Minecraft versions. It was made with AI assistance, and the original author is not involved, so please don't report
+> problems with it to them. They have also asked not to receive large AI-generated pull requests, version ports included,
+> so this port stays here. See [UPDATING.md](UPDATING.md) for how to move it to a new Minecraft version.
+
 # simplylight
 [![Curse Forge](http://cf.way2muchnoise.eu/300331.svg)](https://minecraft.curseforge.com/projects/simply-light)
 [![Curse Forge](http://cf.way2muchnoise.eu/versions/300331.svg)](https://minecraft.curseforge.com/projects/simply-light)

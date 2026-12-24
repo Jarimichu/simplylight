@@ -15,10 +15,10 @@ public class SLBlockTags extends FabricTagProvider.BlockTagProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        var WALL_POST_OVERRIDE = getOrCreateTagBuilder(net.minecraft.tags.BlockTags.WALL_POST_OVERRIDE);
-        var MINABLE_WITH_PICKAXE = getOrCreateTagBuilder(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE);
+        var WALL_POST_OVERRIDE = valueLookupBuilder(net.minecraft.tags.BlockTags.WALL_POST_OVERRIDE);
+        var MINABLE_WITH_PICKAXE = valueLookupBuilder(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE);
 
         SLBlocks.BULBS.forEach((B) -> WALL_POST_OVERRIDE.add(B.getBlock()));
-        SimplyLightFabric.BLOCKS.forEach((B) -> MINABLE_WITH_PICKAXE.add(B.getB()));
+        SimplyLightFabric.BLOCKS.forEach((B) -> MINABLE_WITH_PICKAXE.add(B));
     }
 }

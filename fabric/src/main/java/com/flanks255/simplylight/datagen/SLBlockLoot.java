@@ -25,7 +25,7 @@ public class SLBlockLoot extends BlockLootSubProvider {
 
     @Override
     public void generate() {
-        SimplyLightFabric.BLOCKS.forEach(block -> dropSelf(block.getB()));
+        SimplyLightFabric.BLOCKS.forEach(block -> dropSelf(block));
     }
 
     @Override

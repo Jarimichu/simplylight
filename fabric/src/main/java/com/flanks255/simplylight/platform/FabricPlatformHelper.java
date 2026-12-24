@@ -1,8 +1,10 @@
 package com.flanks255.simplylight.platform;
 
+import com.flanks255.simplylight.gui.ClientKeys;
 import com.flanks255.simplylight.network.OpenEdgeEditorPacket;
 import com.flanks255.simplylight.network.UpdateEdgeLightPacket;
 import com.flanks255.simplylight.platform.services.IPlatformHelper;
+import net.fabricmc.api.EnvType;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
@@ -26,6 +28,11 @@ public class FabricPlatformHelper implements IPlatformHelper {
     public boolean isDevelopmentEnvironment() {
 
         return FabricLoader.getInstance().isDevelopmentEnvironment();
+    }
+
+    @Override
+    public boolean isShiftDown() {
+        return FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT && ClientKeys.isShiftDown();
     }
 
     @Override

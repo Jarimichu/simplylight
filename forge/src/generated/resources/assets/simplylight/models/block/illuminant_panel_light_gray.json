@@ -1,6 +1,0 @@
-{
-  "parent": "simplylight:block/illuminant_panel",
-  "textures": {
-    "up": "simplylight:block/panel/illuminant_panel_light_gray"
-  }
-}

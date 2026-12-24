@@ -12,8 +12,8 @@ import java.util.function.Supplier;
 
 
 public class LampPostItem extends BaseBlockItem {
-    public LampPostItem(Block pBlock, SLBlockReg<?,?> alternateTooltipBlock) {
-        super(pBlock, new Item.Properties().attributes(createAttributes()), alternateTooltipBlock);
+    public LampPostItem(Block pBlock, Properties properties, SLBlockReg<?,?> alternateTooltipBlock) {
+        super(pBlock, properties.attributes(createAttributes()), alternateTooltipBlock);
     }
 
     public LampPostItem(Block blockIn, Properties builder) {

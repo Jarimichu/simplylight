@@ -1,38 +1,33 @@
 {
     "schemaVersion": 1,
-    "id": "${mod_id}",
+    "id": "simplylight",
     "version": "${version}",
-    "name": "${mod_name}",
-    "description": "${description}",
+    "name": "Simply Light (unofficial Fabric port)",
+    "description": "Simple light, for a complicated world. Unofficial port of Flanks255's Simply Light. Please don't report problems with this build to the original author.",
     "authors": [
-        "${mod_author}"
+        "Flanks255"
     ],
     "contact": {
-        "homepage": "https://fabricmc.net/",
-        "sources": "https://github.com/FabricMC/fabric-example-mod"
+        "homepage": "https://github.com/Flanks255/simplylight"
     },
-    "license": "${license}",
+    "license": "MIT",
     "icon": "logo.png",
     "environment": "*",
     "entrypoints": {
         "main": [
-          "com.flanks255.simplylight.SimplyLightFabric"
+            "com.flanks255.simplylight.SimplyLightFabric"
         ],
         "client": [
-          "com.flanks255.simplylight.SimplyLightFabricClient"
+            "com.flanks255.simplylight.SimplyLightFabricClient"
         ],
         "fabric-datagen": [
-          "com.flanks255.simplylight.datagen.Generator"
+            "com.flanks255.simplylight.datagen.Generator"
         ]
     },
     "depends": {
-        "fabricloader": ">=${fabric_loader_version}",
+        "fabricloader": ">=${loader_version}",
         "fabric-api": "*",
         "minecraft": "${minecraft_version}",
         "java": ">=${java_version}"
-    },
-    "suggests": {
-        "another-mod": "*"
     }
 }
-  

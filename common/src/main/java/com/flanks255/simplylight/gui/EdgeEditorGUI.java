@@ -6,6 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -64,8 +65,8 @@ public class EdgeEditorGUI extends Screen {
         Component facing = Component.translatable("simplylight.gui.facing");
         Component direction = getDirectionText(getNearestHorizontal(player));
         int x = (guiLeft + xSize - 4) - Math.max(font.width(facing), font.width(direction));
-        guiGraphics.drawString(font, facing, x, guiTop + 8, 0x404040, false);
-        guiGraphics.drawString(font, direction, x, guiTop + 18, 0x404040, false);
+        guiGraphics.drawString(font, facing, x, guiTop + 8, 0xFF404040, false);
+        guiGraphics.drawString(font, direction, x, guiTop + 18, 0xFF404040, false);
     }
 
     private Direction getNearestHorizontal(Player player) {
@@ -95,7 +96,7 @@ public class EdgeEditorGUI extends Screen {
 
     @Override
     public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        guiGraphics.blit(BG, guiLeft, guiTop, 0, 0, 128, 70, 128, 70);
+        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BG, guiLeft, guiTop, 0, 0, 128, 70, 128, 70);
     }
 
     class SwitchButton extends Button {
@@ -110,8 +111,8 @@ public class EdgeEditorGUI extends Screen {
 
         @Override
         public void renderWidget(@NotNull GuiGraphics gg, int p_renderButton_1_, int p_renderButton_2_, float p_renderButton_3_) {
-            gg.blit(SWITCH, this.getX(), this.getY(), this.width, this.height,0,this.state?16:0,32,16, 32 ,32);
-            gg.drawString(font, textKey, this.getX() + 34, this.getY() + 4, 0x404040, false);
+            gg.blit(RenderPipelines.GUI_TEXTURED, SWITCH, this.getX(), this.getY(), 0, this.state?16:0, this.width, this.height, 32, 32);
+            gg.drawString(font, textKey, this.getX() + 34, this.getY() + 4, 0xFF404040, false);
         }
     }
 }

@@ -1,7 +1,0 @@
-{
-  "parent": "simplylight:block/edge_light",
-  "textures": {
-    "0": "simplylight:block/omni/omni_purple",
-    "particle": "simplylight:block/omni/omni_purple"
-  }
-}

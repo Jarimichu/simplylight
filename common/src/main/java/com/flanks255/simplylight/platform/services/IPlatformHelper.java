@@ -11,6 +11,9 @@ public interface IPlatformHelper {
         return isDevelopmentEnvironment() ? "development" : "production";
     }
 
+    /** Always false on a dedicated server. */
+    boolean isShiftDown();
+
     void sendEdgeEditorPacket(ServerPlayer player, BlockPos pos, byte initialState);
     void sendEdgeUpdatePacket(BlockPos targetPos, byte newState);
 }
